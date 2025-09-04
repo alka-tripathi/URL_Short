@@ -1,6 +1,6 @@
 //short id -> package
 
-import { nanoid } from 'nanoid';
+const { nanoid } = require('nanoid');
 const URL = require('../models/url.js');
 
 async function handleGenerateNewShortUrl(req, res) {
@@ -9,6 +9,8 @@ async function handleGenerateNewShortUrl(req, res) {
   if (!body.url) return res.status(400).json({ error: 'url is required' });
 
   const shortID = nanoid(8);
+
+  //creating and storing it in the 
   await URL.create({
     shortId: shortID,
     redirectURL: body.url,

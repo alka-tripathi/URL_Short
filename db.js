@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
-dotenv.config();
-const dburl = env.process.mongoURL;
+
+require('dotenv').config();
+const dburl = process.env.mongoURL;
 
 const dbConnection = async () => {
   try {

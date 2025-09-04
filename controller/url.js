@@ -1,7 +1,7 @@
 //short id -> package
 
 import { nanoid } from 'nanoid';
-const URL = require('../models/url');
+const URL = require('../models/url.js');
 
 async function handleGenerateNewShortUrl(req, res) {
   //user send url

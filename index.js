@@ -1,16 +1,21 @@
 const express = require('express');
+const path = require('path');
 const app = express();
 const URL = require('./models/url.js');
+
+const staticroute = require('./routes/staticRouters.js');
 require('dotenv').config();
 const urlRoutes = require('./routes/url');
 const port = process.env.PORT || 8000;
 const dbConnection = require('./db.js');
 dbConnection();
 
+app.set('view engine', 'ejs');
+//ejs files kaha hai
+app.set('views', path.resolve('./views'));
+
 app.use(express.json());
-
-app.use('/url', urlRoutes);
-
+app.use(express.urlencoded({ extended: false }));
 app.get('/:shortid', async (req, res) => {
   const entry = await URL.findOneAndUpdate(
     { shortId: req.params.shortid },
@@ -22,6 +27,10 @@ app.get('/:shortid', async (req, res) => {
 
   res.redirect(entry.redirectURL);
 });
+
+// app.get('/url/test', staticroute);
+app.use('/url', urlRoutes);
+app.use('/', staticroute);
 
 // app.get('/:shortid', async (req, res) => {
 //   const shortid = req.params.shortid;

@@ -10,13 +10,16 @@ async function handleGenerateNewShortUrl(req, res) {
 
   const shortID = nanoid(8);
 
-  //creating and storing it in the 
+  //creating and storing it in the
   await URL.create({
     shortId: shortID,
     redirectURL: body.url,
     visitHistory: [],
   });
-  res.json({ id: shortID });
+  return res.render('home.ejs', {
+    id: shortID,
+  });
+  //res.json({ id: shortID });
 }
 
 module.exports = {
